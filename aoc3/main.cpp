@@ -6,7 +6,7 @@
 using namespace std;
 
 int n, m;
-vector<string> grid;
+vector<string> grids;
 
 // bool isfine_normal(vector<string> grid, int r1, int c1, int r2, int c2) 
 // {
@@ -37,12 +37,12 @@ int main()
     
     // vector<pair<int, int> > cells;
     while (fin >> row) {
-        grid.push_back(row);
+        grids.push_back(row);
     }
 
     int cnt = 0;
-    n = grid.size();
-    m = grid[0].size();
+    n = grids.size();
+    m = grids[0].size();
     // cout << n << " " << m << endl;
     // for (int r = 0; r < n; r++) {
     //     for (int c = 0; c < m; c++) {
@@ -63,10 +63,10 @@ int main()
 
     for (int r = 0; r < n; r++) {
         for (int c = 0; c < m; c++) {
-            if (grid[r][c] != '#') continue;
+            if (grids[r][c] != '#') continue;
             for (int l = 1; (r + l) < n && (c + l) < m; l++) {
                 for (int o = 0; o < min(n, m); o++) {
-                    cnt += isfine(grid, r, c, l, o);
+                    cnt += isfine(grids, r, c, l, o);
                 }
                 // if (isfine(grid, r, c, r + l, c + l)) {
                 //     cout << r << " " << c << " " << l << endl;
